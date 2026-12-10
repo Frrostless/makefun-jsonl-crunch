@@ -11,6 +11,10 @@ def main():
     else:
         names = os.listdir("/input")
         name = names[0]
+        for f in names:
+            if f.endswith(".in"):
+                name = f
+                break
         inp = "/input/" + name
         stem = name[:-3] if name.endswith(".in") else name
         outp = "/output/" + stem + ".out"
@@ -29,41 +33,42 @@ def main():
     os.close(fd)
     data = chunks[0] if len(chunks) == 1 else b"".join(chunks)
 
+    # Service names use only A-Z, a-z, 0-9 and . _ : / -, so the bytes
+    # " { } occur solely as JSON syntax and can be deleted in one C pass.
+    # Each record then reads service:NAME,status:ok|err,ms:N in some order.
+    data = data.translate(None, b'"{}')
     d = {}
+    dget = d.get
     _int = int
     ls = None
     le = None
     lines = data.split(b"\n")
     if lines[-1] == b"":
         lines.pop()
+    _split = bytes.split
     for line in lines:
-        p = line.split(b'"')
-        if p[1][1] == 101 and p[5][0] == 115:
-            s = p[3]
-            ms = _int(p[10][1:-1])
-            er = 1 if p[7][0] == 101 else 0
+        p = _split(line, b",")
+        p0 = p[0]
+        if p0[1] == 101 and p[1][1] == 116:
+            s = p0[8:]
+            er = p[1][7] == 101
+            ms = _int(p[2][3:])
         else:
             s = b""
-            er = 0
+            er = False
             ms = 0
-            i = 1
-            while i < 11:
-                key = p[i]
-                if key[0] == 109:
-                    ms = _int(p[i + 1][1:-1])
-                    i += 2
-                elif key[1] == 101:
-                    s = p[i + 2]
-                    i += 4
+            for pc in p:
+                if pc[0] == 109:
+                    ms = _int(pc[3:])
+                elif pc[1] == 101:
+                    s = pc[8:]
                 else:
-                    er = 1 if p[i + 2][0] == 101 else 0
-                    i += 4
+                    er = pc[7] == 101
         if s == ls:
             e = le
         else:
-            try:
-                e = d[s]
-            except KeyError:
+            e = dget(s)
+            if e is None:
                 e = [0, 0, 0, 0]
                 d[s] = e
             ls = s
