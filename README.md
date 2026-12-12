@@ -1,5 +1,11 @@
 # JSONL Event Crunch entry
 
+[![make.fun · u-hamsyh-jsonl-event-crunch-fastest-python-3-13-a51998d6](https://make.fun/badge/u-hamsyh-jsonl-event-crunch-fastest-python-3-13-a51998d6.svg)](https://make.fun/bounty/u-hamsyh-jsonl-event-crunch-fastest-python-3-13-a51998d6?utm_source=github&utm_medium=readme&utm_campaign=u-hamsyh-jsonl-event-crunch-fastest-python-3-13-a51998d6)
+[![rank](https://make.fun/badge/u-hamsyh-jsonl-event-crunch-fastest-python-3-13-a51998d6/Frrostless/makefun-jsonl-crunch/rank.svg)](https://make.fun/bounty/u-hamsyh-jsonl-event-crunch-fastest-python-3-13-a51998d6/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-hamsyh-jsonl-event-crunch-fastest-python-3-13-a51998d6)
+[![reward](https://make.fun/badge/u-hamsyh-jsonl-event-crunch-fastest-python-3-13-a51998d6/Frrostless/makefun-jsonl-crunch/reward.svg)](https://make.fun/bounty/u-hamsyh-jsonl-event-crunch-fastest-python-3-13-a51998d6?utm_source=github&utm_medium=readme&utm_campaign=u-hamsyh-jsonl-event-crunch-fastest-python-3-13-a51998d6)
+
+Entry for the make.fun bounty [JSONL Event Crunch](https://make.fun/bounty/u-hamsyh-jsonl-event-crunch-fastest-python-3-13-a51998d6).
+
 `main.py` (Python 3.13, standard library only) reads the single
 `/input/<id>.in` file and writes `/output/<id>.out`: one
 `service,total_count,err_count,sum_ms,max_ms` line per service, sorted by
